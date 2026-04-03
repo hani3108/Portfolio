@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hani Patel — Portfolio</title>
+    <meta name="description"
+        content="Hani Patel — BCA Student, Web & App Developer. Explore my skills, projects, and get in touch.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ANIMATED PARTICLE BACKGROUND -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo-container">
+            <span class="logo-text">HP</span>
+            <span class="logo-subtitle">MERN Developer</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" onclick="closeNav()">About</a></li>
+            <li><a href="#tech" onclick="closeNav()">Tech</a></li>
+            <li><a href="#projects" onclick="closeNav()">Projects</a></li>
+            <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+        </ul>
+        <div class="navbar-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5" />
+                    <path
+                        d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42m12.72-12.72l1.42-1.42" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+            <a href="#contact" class="nav-btn-contact nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M22 2L11 13" />
+                    <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text reveal">
+                    <p class="hero-greeting"><span class="wave">👋</span> Hello, I'm</p>
+                    <h1 class="hero-name">Hani <span class="gradient-text">Patel</span></h1>
+                    <p class="hero-role"><span id="typing-text"></span></p>
+                    <p class="hero-desc">I design and build modern, scalable web applications using the MERN stack.
+                        Passionate about clean code, interactive UI, and solving real-world problems through technology.
+                        Currently exploring advanced full-stack development and building impactful digital products.</p>
+
+                    <div class="tech-line">
+                        MongoDB • Express • React • Node.js • JavaScript • Python
+                    </div>
+
+                    <div class="opp-line">
+                        <span class="rocket">🚀</span> Currently seeking Internship / Junior Developer opportunities
+                    </div>
+
+                    <div class="hero-btns">
+                        <a href="#contact" class="hero-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                            </svg>
+                            Hire Me
+                        </a>
+                        <a href="#projects" class="hero-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                            </svg>
+                            Projects
+                        </a>
+                        <a href="resumehani.jpg" class="hero-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Resume
+                        </a>
+                    </div>
+
+                    <div class="hero-socials">
+                        <a href="https://github.com/hani3108" target="_blank" class="hero-social-link github"
+                            title="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/hani-patel-2442112ab/" target="_blank"
+                            class="hero-social-link linkedin" title="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:patelhani31805@gmail.com" class="hero-social-link email" title="Email">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="3" />
+                                <path d="m2 4 10 9 10-9" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="code-window">
+                        <div class="code-window-header">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                            <span class="code-window-title">developer.js — Visual Studio Code</span>
+                        </div>
+                        <div class="code-window-body">
+                            <div id="code-typing" class="code-content"></div><span class="code-cursor"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about" class="about-redesign">
+        <div class="container">
+            <div class="about-container">
+                <!-- Left Side: Content -->
+                <div class="about-content reveal-left">
+                    <span class="section-tag">About Me</span>
+                    <h2 class="section-title">Turning Ideas Into Digital Reality</h2>
+                    <span class="about-tagline">Passionate MERN Stack Developer building modern digital
+                        experiences.</span>
+                    <p class="about-desc">I am a BCA student at Dharmsinh Desai University passionate about
+                        building modern web applications using the MERN stack. I enjoy transforming ideas
+                        into interactive digital solutions and continuously learning new technologies.</p>
+
+                    <div class="strength-pills">
+                        <span class="pill">Problem Solving</span>
+                        <span class="pill">Quick Learner</span>
+                        <span class="pill">Teamwork</span>
+                        <span class="pill">Adaptability</span>
+                    </div>
+
+                    <div class="mini-info-row">
+                        <div class="info-card">
+                            <span class="label">Location</span>
+                            <span class="value">Nadiad, Gujarat</span>
+                        </div>
+                        <div class="info-card">
+                            <span class="label">Degree</span>
+                            <span class="value">BCA (DDU)</span>
+                        </div>
+                        <div class="info-card">
+                            <span class="label">Status</span>
+                            <span class="value">Open to Work</span>
+                        </div>
+                    </div>
+
+                    <div class="mini-timeline reveal-left">
+                        <div class="timeline-item current">
+                            <span class="date">2023 – 2026</span>
+                            <span class="detail">| BCA – Dharmsinh Desai University <span
+                                    class="status-badge">Pursuing</span></span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">2022 – 2023</span>
+                            <span class="detail">| HSC – New English School <span
+                                    class="status-badge">79.02%</span></span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="date">2020 – 2021</span>
+                            <span class="detail">| SSC – New English School <span
+                                    class="status-badge">88.78%</span></span>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+                <!-- Right Side: Visuals -->
+                <div class="about-visual reveal-right">
+                    <div class="avatar-container">
+                        <div class="avatar-glow-ring"></div>
+                        <img src="profile.jpg" alt="Hani Patel" class="avatar-main">
+                        <div class="floating-icons">
+                            <div class="f-icon f-icon-1" title="React">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                                    alt="React">
+                            </div>
+                            <div class="f-icon f-icon-2" title="Node.js">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                                    alt="Node.js">
+                            </div>
+                            <div class="f-icon f-icon-3" title="Express">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"
+                                    alt="Express" class="theme-invert">
+                            </div>
+                            <div class="f-icon f-icon-4" title="MongoDB">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                                    alt="MongoDB">
+                            </div>
+                            <div class="f-icon f-icon-5" title="JavaScript">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                                    alt="JS">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section id="tech">
+        <div class="container">
+            <div style="text-align:center;" class="reveal">
+                <span class="section-tag">Tech Stack</span>
+                <h2 class="section-title">Technologies I Work With</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">My development
+                    toolkit
+                    for building modern, scalable, and user-focused applications.</p>
+            </div>
+            <div class="tech-grid reveal">
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                        alt="HTML5" title="HTML5">
+                    <span class="tech-label">HTML5</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                        alt="CSS3" title="CSS3">
+                    <span class="tech-label">CSS3</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                        alt="JavaScript" title="JavaScript">
+                    <span class="tech-label">JavaScript</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
+                        alt="TypeScript" title="TypeScript">
+                    <span class="tech-label">TypeScript</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                        alt="React JS" title="React JS">
+                    <span class="tech-label">React JS</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/materialui/materialui-original.svg"
+                        alt="Material UI" title="Material UI">
+                    <span class="tech-label">Material UI</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
+                        alt="Node JS" title="Node JS">
+                    <span class="tech-label">Node JS</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon theme-invert"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg"
+                        alt="Express" title="Express">
+                    <span class="tech-label">Express</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg"
+                        alt="MongoDB" title="MongoDB">
+                    <span class="tech-label">MongoDB</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg"
+                        alt="Python" title="Python">
+                    <span class="tech-label">Python</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+                        alt="Java" title="Java">
+                    <span class="tech-label">Java</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/android/android-original.svg"
+                        alt="Android" title="Android">
+                    <span class="tech-label">Android</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
+                        alt="Bootstrap" title="Bootstrap">
+                    <span class="tech-label">Bootstrap</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Git"
+                        title="Git">
+                    <span class="tech-label">Git</span>
+                </div>
+                <div class="icon-wrapper">
+                    <img class="tech-icon theme-invert"
+                        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                        alt="GitHub" title="GitHub">
+                    <span class="tech-label">GitHub</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="container">
+            <div style="text-align:center;" class="reveal">
+                <span class="section-tag">Projects</span>
+                <h2 class="section-title">Things I've Built</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">A selection of
+                    projects that
+                    demonstrate my skills and passion.</p>
+            </div>
+            <div class="projects-grid">
+                <!-- Project: LexiQuest 3D -->
+                <div class="project-card reveal">
+                    <div class="project-window-header">
+                        <div class="dot-group">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <span class="project-window-title">lexiquest-game.js</span>
+                        <div class="project-links">
+                            <a href="https://github.com/hani3108" target="_blank" class="project-link" title="GitHub"><i
+                                    class="fab fa-github"></i></a>
+                            <a href="#" target="_blank" class="project-link" title="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">LexiQuest 3D – Interactive Word Game</h3>
+                        <p class="project-desc">An interactive word search game built using HTML, CSS, and JavaScript
+                            with difficulty levels, hint and reveal system, and timer-based scoring.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge" data-tech="HTML5"><i
+                                    class="devicon-html5-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="CSS3"><i class="devicon-css3-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="JavaScript"><i
+                                    class="devicon-javascript-plain colored"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: Portfolio Website -->
+                <div class="project-card reveal">
+                    <div class="project-window-header">
+                        <div class="dot-group">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <span class="project-window-title">portfolio-website.html</span>
+                        <div class="project-links">
+                            <a href="https://github.com/hani3108" target="_blank" class="project-link" title="GitHub"><i
+                                    class="fab fa-github"></i></a>
+                            <a href="#" target="_blank" class="project-link" title="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Portfolio Website</h3>
+                        <p class="project-desc">A modern, responsive personal developer portfolio featuring
+                            glassmorphism, dynamic animations, and dark/light theme support.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge" data-tech="HTML5"><i
+                                    class="devicon-html5-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="CSS3"><i class="devicon-css3-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="JavaScript"><i
+                                    class="devicon-javascript-plain colored"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 1: WhatsApp Automation Dashboard -->
+                <div class="project-card reveal">
+                    <div class="project-window-header">
+                        <div class="dot-group">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <span class="project-window-title">whatsapp-automation.js</span>
+                        <div class="project-links">
+                            <!--<a href="https://github.com/hani3108?tab=projects" target="_blank" class="project-link"
+                                title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" target="_blank" class="project-link" title="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>-->
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">WhatsApp Automation</h3>
+                        <p class="project-desc">Developed a responsive frontend dashboard for a WhatsApp automation
+                            system with real-time UI, message workflows, and clean user experience.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge" data-tech="React"><i
+                                    class="devicon-react-original colored"></i></span>
+                            <span class="tech-badge" data-tech="TypeScript"><i
+                                    class="devicon-typescript-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="Bootstrap"><i
+                                    class="devicon-bootstrap-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="Material UI"><i class="fas fa-layer-group"
+                                    style="color: #0081CB;"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: SkillTrack -->
+                <div class="project-card reveal">
+                    <div class="project-window-header">
+                        <div class="dot-group">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <span class="project-window-title">skill-track-system.js</span>
+                        <div class="project-links">
+                            <!-- <a href="https://github.com/hani31805" target="_blank" class="project-link"
+                                title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" target="_blank" class="project-link" title="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>-->
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">SkillTrack (MERN)</h3>
+                        <p class="project-desc">Built a full-stack MERN application for managing employee/intern/student
+                            skills, validation processes, and internal talent tracking with dynamic dashboards.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge" data-tech="React.js"><i
+                                    class="devicon-react-original colored"></i></span>
+                            <span class="tech-badge" data-tech="Node.js"><i
+                                    class="devicon-nodejs-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="Express.js"><i
+                                    class="devicon-express-original colored"></i></span>
+                            <span class="tech-badge" data-tech="MongoDB"><i
+                                    class="devicon-mongodb-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="Bootstrap"><i
+                                    class="devicon-bootstrap-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="CSS3"><i class="devicon-css3-plain colored"></i></span>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Student GUNMS System -->
+                <div class="project-card reveal">
+                    <div class="project-window-header">
+                        <div class="dot-group">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <span class="project-window-title">student-gunms-system.js</span>
+                        <div class="project-links">
+                            <!-- <a href="https://github.com/hani31805" target="_blank" class="project-link"
+                                title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" target="_blank" class="project-link" title="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>-->
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Student GUNMS System (MERN)</h3>
+                        <p class="project-desc">Full-stack student management system to manage student records and
+                            authentication. Includes a responsive dashboard for administrative operations.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge" data-tech="React.js"><i
+                                    class="devicon-react-original colored"></i></span>
+                            <span class="tech-badge" data-tech="Node.js"><i
+                                    class="devicon-nodejs-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="Express.js"><i
+                                    class="devicon-express-original colored"></i></span>
+                            <span class="tech-badge" data-tech="MongoDB"><i
+                                    class="devicon-mongodb-plain colored"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Student Fees Management System -->
+                <div class="project-card reveal">
+                    <div class="project-window-header">
+                        <div class="dot-group">
+                            <div class="dot dot-red"></div>
+                            <div class="dot dot-yellow"></div>
+                            <div class="dot dot-green"></div>
+                        </div>
+                        <span class="project-window-title">student-fees-management.py</span>
+                        <div class="project-links">
+                            <!--<a href="https://github.com/hani31805" target="_blank" class="project-link"
+                                title="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="#" target="_blank" class="project-link" title="Live Demo"><i
+                                    class="fas fa-external-link-alt"></i></a>-->
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Student Fees Management System</h3>
+                        <p class="project-desc">Python CLI application designed to manage student fee records and
+                            payment details efficiently through a command-line interface.</p>
+                        <div class="project-tech">
+                            <span class="tech-badge" data-tech="Python"><i
+                                    class="devicon-python-plain colored"></i></span>
+                            <span class="tech-badge" data-tech="Terminal CLI"><i class="fas fa-terminal"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <div style="text-align:center;" class="reveal">
+                <span class="section-tag">Contact</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle" style="margin-left:auto;margin-right:auto;">Have a project idea
+                    or
+                    looking for a developer to collaborate with? Let's build something amazing together.</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <!-- LEFT SIDE: CONTACT INFO -->
+                <div class="contact-info-side reveal-left">
+                    <div class="contact-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <path d="M22 6l-10 7L2 6" />
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <span class="label">Email</span>
+                            <a style="text-decoration: none;" href="mailto:patelhani31805@gmail.com"
+                                class="value">patelhani31805@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.81 12.81 0 00.62 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.62A2 2 0 0122 16.92z" />
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <span class="label">Phone</span>
+                            <span class="value">+91 9924562931</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="icon-box">
+                            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                        </div>
+                        <div class="info-text">
+                            <span class="label">Location</span>
+                            <span class="value">Nadiad, Gujarat, India</span>
+                            <span class="sub-value">Available for Remote Opportunities</span>
+                        </div>
+                    </div>
+
+                    <div class="social-links-row">
+                        <a href="https://github.com/hani3108" target="_blank" class="social-link-icon github"
+                            title="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/hani-patel-4328572ab/" target="_blank"
+                            class="social-link-icon linkedin" title="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="https://instagram.com/__hani__31" target="_blank" class="social-link-icon instagram"
+                            title="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/919924562931" target="_blank" class="social-link-icon whatsapp"
+                            title="WhatsApp">
+                            <i class="fab fa-whatsapp" style="font-size: 20px;"></i>
+                        </a>
+                        <a href="mailto:patelhani31805@gmail.com" class="social-link-icon email" title="Email">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                                viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="3" />
+                                <path d="m2 4 10 9 10-9" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: CONTACT FORM -->
+                <div class="contact-form-side reveal-right">
+
+
+                    <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                        <input type="hidden" name="access_key" value="d9aec048-b377-49e7-a125-2337b8344a69">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailAddr">Email Address</label>
+                            <input type="email" id="emailAddr" name="email" placeholder="Email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="projectMessage">Project Message</label>
+                            <textarea id="projectMessage" name="message"
+                                placeholder="Tell me about your project or opportunity..." required></textarea>
+                        </div>
+                        <button type="submit" class="send-btn">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path d="M22 2L11 13" />
+                                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                            </svg>
+                            Send Message
+                        </button>
+                    </form>
+                    <p class="response-time">I usually respond within 24 hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer-divider"></div>
+    <footer class="reveal">
+        <p class="footer-text">
+            © 2026 <span class="highlight-name">Hani Patel</span>
+            <span class="footer-dot">•</span>
+            Crafted with ❤️ using HTML, CSS & JavaScript
+            <span class="footer-dot">•</span>
+            Nadiad, Gujarat
+        </p>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button class="scroll-top-btn" id="scrollTopBtn" title="Go to top">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
